@@ -1,50 +1,117 @@
 # Ex.No.4-EXP 4 Generate the Prompt and evaluate that for following prompt patterns - Zero-shot Prompting.•	Few-shot Prompting - Chain of Thought -	Persona Pattern - Reverse Prompting - Graph Prompting - Active Prompting
-### DATE:                                                                            
-### REGISTER NUMBER : 
-### Aim: To write the prompt for the following prompt types and compare that with different AI tools and evaluate that using any one evaluation method (Ex. Rubrics). Zero-shot Prompting.•	Few-shot Prompting - Chain of Thought -	Persona Pattern - Reverse Prompting - Graph Prompting - Active Prompting 
+### DATE:01/12/26                                                                        
+### REGISTER NUMBER : 212223060201
+# EXPERIMENT 4 – ADVANCED PROMPT ENGINEERING TECHNIQUES
 
-### Explanation - Any one use case from Unit 5 and write the prompt for that with the unit 2 Prompt types given above.
+### Aim
+To implement advanced prompting techniques such as Zero-shot, Few-shot, Chain of Thought, Persona, Reverse, Graph and Active Prompting using an engineering case study, and evaluate the outputs based on reasoning, correctness and token usage.
 
-Procedure:
-1.	Define the Scenario and Use Case:
-Scenario:
-The manufacturing industry is looking to reduce manual monitoring and increase efficiency through automation. The system will utilize IoT devices and embedded controllers to automate equipment, monitor performance, and enable predictive maintenance. The goal is to streamline the production process, minimize downtime, and enhance energy efficiency.
-Target Audience:
-Manufacturing companies, specifically in sectors like automotive, electronics, and food processing, where automation can significantly improve productivity.
+### Use Case: Smart Irrigation System
 
-Main Objectives:
+A smart irrigation system uses soil moisture, temperature and weather conditions to decide when and how much water should be supplied to crops.
 
-•	Improve production efficiency by 30%.
-•	Minimize machinery downtime with predictive maintenance.
-•	Enable real-time monitoring and remote control of manufacturing systems.
-•	Reduce energy consumption by optimizing processes.
- 
-2.	Identify Prompt Patterns for Each Design Aspect:
-Idea Generation Prompts:
+## 1. Zero-shot Prompting
 
-Comparative Analysis Prompt
-Definition: Asking for a comparison between two or more concepts, often highlighting similarities and differences.
-•	"Compare and contrast deep learning and machine learning."
-•	"How do renewable and non-renewable energy sources differ?"
+**Prompt:**
+> You are an AI assistant. Based on soil moisture, temperature and weather conditions, decide whether irrigation is required and explain your decision.
 
-Experiential Perspective Prompt:
-> 	“As a software engineer, what are the benefits of using cloud computing in your projects?”
->  “From a student’s perspective, describe the challenges of online learning.”
+**Expected Output:**  
+The AI directly gives a decision without any example.
 
-Everyday Functioning Prompts:
-*	  “Describe the role of machine learning in everyday apps like YouTube or Netflix."
-*	 	“How is encryption used in daily life when sending WhatsApp messages?”
+---
 
-Universal Prompt Structures:
-^ 	“Explain [concept] in simple terms with an example.”
-^  “Explain the process of [task] step by step.”
+## 2. Few-shot Prompting
 
-Prompt Size Limitations:
-&  	“Translate this 5000-word essay into Tamil.”
-→ Manageable chunks: “Translate the first 1000 words into Tamil, then continue.”
-&  “Give me 50 examples of AI applications.”
-→ Adjust for size: “Give me 10 AI applications at a time.”
+**Prompt:**
+> Examples:  
+> Soil moisture: 20% → Irrigation: Required  
+> Soil moisture: 75% → Irrigation: Not Required  
+>
+> Now analyse:  
+> Soil moisture: 35%  
+> Temperature: 32°C  
+> Weather: Sunny  
+>
+> Decide whether irrigation is required.
 
+**Expected Output:**  
+Irrigation is required because the soil moisture is low and the temperature is high.
 
+---
 
-# Result: The various types of Prompts are executed successfully with generated the report.
+## 3. Chain of Thought Prompting
+
+**Prompt:**
+> Analyse the soil moisture, temperature and weather conditions step-by-step. Determine whether irrigation is required and give the final decision.
+
+**Expected Output:**  
+The AI considers each input before giving the final irrigation decision.
+
+---
+
+## 4. Persona Pattern
+
+**Prompt:**
+> Act as an agricultural IoT engineer. Analyse the following sensor readings and recommend whether irrigation should be activated.  
+> Soil moisture: 30%, Temperature: 34°C, Weather: Sunny.
+
+**Expected Output:**  
+The AI responds from the perspective of an agricultural IoT engineer.
+
+---
+
+## 5. Reverse Prompting
+
+**Prompt:**
+> Create a suitable prompt that can be used to determine whether a smart irrigation system should activate its water pump using soil moisture, temperature and weather conditions.
+
+**Expected Output:**  
+The AI generates an appropriate prompt for solving the smart irrigation decision problem.
+
+---
+
+## 6. Graph Prompting
+
+**Prompt:**
+> Represent the smart irrigation decision as a graph using these nodes:  
+> Soil Moisture → Temperature → Weather → Irrigation Decision.  
+> Explain the relationship between the nodes.
+
+**Expected Output:**
+
+```text
+Soil Moisture ──┐
+                ↓
+Temperature ───→ Irrigation Decision
+                ↑
+Weather ────────┘
+```
+
+---
+
+## 7. Active Prompting
+
+**Prompt:**
+> Ask me the most important questions required to decide whether irrigation is needed. After receiving my answers, analyse the conditions and give the irrigation decision.
+
+**Expected Output:**  
+The AI first asks for important missing information and then makes the decision.
+
+---
+
+# Evaluation
+
+The prompts can be evaluated using three parameters:
+
+| Prompt Type | Reasoning | Correctness | Token Usage |
+|---|---|---|---|
+| Zero-shot | Medium | Good | Low |
+| Few-shot | Good | Very Good | Medium |
+| Chain of Thought | High | Very Good | High |
+| Persona | Good | Good | Medium |
+| Reverse | Medium | Good | Medium |
+| Graph | High | Very Good | Medium |
+| Active | High | Very Good | Medium |
+
+### Result
+Advanced prompting techniques were successfully implemented for the Smart Irrigation case study. Few-shot, Chain of Thought, Graph and Active Prompting provided better structured reasoning and decision-making, while Zero-shot Prompting required fewer tokens.
